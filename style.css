@@ -69,8 +69,9 @@ button:focus-visible {
 }
 
 #opcions button {
-  background: #e0e7ff;
-  color: #1e3a8a;
+  background: #14532D;
+  border: 2px solid #22C55E;
+  color: white;
 }
 
 #opcions button:hover {
@@ -98,15 +99,16 @@ button:focus-visible {
 
 /* Disseny per mòbils */
 @media (max-width: 600px) {
+   .categorias {
+    grid-template-columns: 1fr;
+  }
+
   .contenidor {
-    padding: 20px;
+    padding: 25px 20px;
   }
 
-  h1 {
-    font-size: 32px;
-  }
-
-  button {
-    font-size: 15px;
+  .footer {
+    flex-direction: column;
+    text-align: center;
   }
 }
