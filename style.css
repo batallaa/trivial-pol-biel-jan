@@ -314,6 +314,10 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+#opcions button {
+  background: #14532D;
+  border: 2px solid #22C55E;
+  color: white;
 #btn-comencar {
   margin-top: 20px;
 }
@@ -547,6 +551,17 @@ button:focus-visible {
 
 /* RESPONSIVE */
 @media (max-width: 600px) {
+   .categorias {
+    grid-template-columns: 1fr;
+  }
+
+  .contenidor {
+    padding: 25px 20px;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
   body {
     padding: 18px 14px;
   }
