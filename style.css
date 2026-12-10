@@ -643,3 +643,39 @@ button:focus-visible {
 .progress-fill {
   transition: width 0.4s ease;
 }
+
+/* =====================================
+   CORRECCIÓN DE COLORES DE RESPUESTAS
+===================================== */
+
+/* Estado normal: azul oscuro */
+#pantalla-joc #opcions button:not(.correcta):not(.incorrecta),
+#pantalla-joc #opcions button:not(.correcta):not(.incorrecta):hover {
+  background: #071426;
+  border: 1px solid #23486E;
+  color: #EAF4FF;
+}
+
+/* Solo la respuesta correcta: verde */
+#pantalla-joc #opcions button.correcta,
+#pantalla-joc #opcions button.correcta:hover {
+  background: #14532D;
+  border: 2px solid #22C55E;
+  color: #FFFFFF;
+}
+
+/* Solo la respuesta incorrecta: rojo */
+#pantalla-joc #opcions button.incorrecta,
+#pantalla-joc #opcions button.incorrecta:hover {
+  background: #7F1D1D;
+  border: 2px solid #F87171;
+  color: #FFFFFF;
+}
+
+/* No permitir más clics después de responder */
+#pantalla-joc #opcions button:disabled {
+  cursor: default;
+  opacity: 1;
+  transform: none;
+}
+
