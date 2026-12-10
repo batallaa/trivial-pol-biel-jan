@@ -1,4 +1,3 @@
-
 /* =========================================
    TRIVIAL CHALLENGE - DISEÑO AZUL MODERNO
    Pol, Biel y Jan
@@ -318,6 +317,7 @@ button:focus-visible {
   background: #14532D;
   border: 2px solid #22C55E;
   color: white;
+}
 #btn-comencar {
   margin-top: 20px;
 }
@@ -346,59 +346,58 @@ button:focus-visible {
 /* CATEGORIAS */
 .categorias {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin-top: 35px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 30px;
 }
 
 .categoria-card {
   position: relative;
+  min-height: 180px;
+  padding: 22px;
 
-  min-height: 200px;
-  background: var(--fondo);
-  border: 1px solid var(--borde);
+  background: #112D50;
+  border: 1px solid #23486E;
   border-radius: 16px;
 
-  padding: 25px 18px;
+  color: #EAF4FF;
   text-align: left;
 
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
+  gap: 12px;
 
-  color: var(--texto);
-  transition: 0.3s ease;
+  transition: 0.25s ease;
 }
 
 .categoria-card:hover {
-  border-color: var(--azul-brillante);
   background: #15375D;
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px #00000033;
+  border-color: #38BDF8;
+  transform: translateY(-4px);
 }
 
 .categoria-numero {
+  color: #38BDF8;
   font-size: 13px;
-  color: var(--azul-brillante);
-  font-weight: 700;
+  font-weight: bold;
 }
 
 .categoria-card strong {
-  font-size: 24px;
+  font-size: 22px;
 }
 
 .categoria-desc {
+  color: #9DB6D5;
   font-size: 12px;
-  color: var(--texto-secundario);
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .categoria-arrow {
   margin-top: auto;
   align-self: flex-end;
-  color: var(--azul-brillante);
-  font-size: 24px;
+  color: #38BDF8;
+  font-size: 22px;
 }
 
 .nota {
@@ -506,13 +505,12 @@ button:focus-visible {
 }
 
 .resultado-box {
-  margin: 30px 0;
-  padding: 30px;
-
+  background: #112D50;
+  border: 1px solid #23486E;
   border-radius: 18px;
-  border: 1px solid var(--borde);
-
-  background: var(--fondo);
+  padding: 30px;
+  margin: 30px 0;
+  text-align: center;
 }
 
 .resultado-label {
@@ -523,10 +521,10 @@ button:focus-visible {
 }
 
 #puntuacio {
-  margin-top: 15px;
-  font-size: 26px;
-  color: var(--texto);
-  line-height: 1.5;
+  color: #38BDF8;
+  font-size: clamp(32px, 7vw, 48px);
+  font-weight: 700;
+  margin-top: 12px;
 }
 
 .resultado-botones {
@@ -551,28 +549,29 @@ button:focus-visible {
 
 /* RESPONSIVE */
 @media (max-width: 600px) {
-   .categorias {
-    grid-template-columns: 1fr;
-  }
 
-  .contenidor {
-    padding: 25px 20px;
-  }
+     .categorias {
+        grid-template-columns: 1fr;
+    }
 
-  .footer {
-    flex-direction: column;
-    text-align: center;
-  body {
-    padding: 18px 14px;
-  }
+      .contenidor {
+        padding: 25px 20px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+      body {
+        padding: 18px 14px;
+    }
 
   .header {
     margin-bottom: 30px;
   }
 
   .contenidor {
-    padding: 35px 22px;
-    border-radius: 18px;
+    padding: 25px 20px;
   }
 
   .edition {
@@ -585,7 +584,8 @@ button:focus-visible {
   }
 
   .categoria-card {
-    min-height: 150px;
+    min-height: 135px;
+    padding: 18px;
   }
 
   .juego-header {
@@ -595,7 +595,6 @@ button:focus-visible {
   .footer {
     flex-direction: column;
     text-align: center;
-    align-items: center;
   }
 }
 
@@ -644,4 +643,3 @@ button:focus-visible {
 .progress-fill {
   transition: width 0.4s ease;
 }
-
