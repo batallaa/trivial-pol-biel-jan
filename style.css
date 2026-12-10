@@ -571,8 +571,7 @@ button:focus-visible {
   }
 
   .contenidor {
-    padding: 35px 22px;
-    border-radius: 18px;
+    padding: 25px 20px;
   }
 
   .edition {
@@ -585,7 +584,8 @@ button:focus-visible {
   }
 
   .categoria-card {
-    min-height: 150px;
+    min-height: 135px;
+    padding: 18px;
   }
 
   .juego-header {
@@ -595,7 +595,6 @@ button:focus-visible {
   .footer {
     flex-direction: column;
     text-align: center;
-    align-items: center;
   }
 }
 
