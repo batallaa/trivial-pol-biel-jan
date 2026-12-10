@@ -182,63 +182,61 @@ export function iniciarJoc(categoria, enAcabar) {
   // COMPROBAR RESPUESTA
   // ====================================
 
-  function respondre(index) {
+function respondre(index) {
 
-    // Evitar dos clics o respuestas repetidas
-    if (respostaBloquejada) {
-      return;
-    }
+  // Evitar responder dos veces
+  if (respostaBloquejada) return;
 
-    respostaBloquejada = true;
+  respostaBloquejada = true;
 
-    // Detener el tiempo
-    aturarTemporitzadors();
+  // Detener el temporizador
+  aturarTemporitzadors();
 
-    const pregunta = llista[preguntaActual];
-    
-    document.querySelector(".progress-fill").style.width =
-      porcentaje + "%";
+  // Obtener la pregunta actual
+  const pregunta = llista[preguntaActual];
 
-    const botons = document.querySelectorAll(
-      "#opcions button"
-    );
+  // Obtener los botones de respuesta
+  const botons = document.querySelectorAll("#opcions button");
 
-    // Desactivar todos los botones
-    botons.forEach(function(boto) {
-      boto.disabled = true;
-    });
+  // Quitar colores anteriores y bloquear botones
+  botons.forEach(function(boto) {
+    boto.classList.remove("correcta", "incorrecta");
+    boto.disabled = true;
+  });
 
-    // Mostrar respuesta correcta en verde
-    botons[pregunta.correcta]
-      .classList.add("correcta");
+  // Comprobar qué respuesta ha seleccionado el jugador
+  if (index === pregunta.correcta) {
 
-    // Comprobar si acertó
-    if (index === pregunta.correcta) {
+    // Respuesta correcta: sumar un punto
+    encerts++;
 
-      encerts++;
+    // Pintar únicamente la correcta en verde
+    botons[index].classList.add("correcta");
 
-    } else if (index >= 0) {
+  } else {
 
-      // Mostrar respuesta incorrecta en rojo
+    // Si ha seleccionado una respuesta incorrecta
+    if (index >= 0 && index < botons.length) {
       botons[index].classList.add("incorrecta");
     }
 
-    // Cuando se acaba el tiempo
-    if (index === -1) {
-
-      document.getElementById("temporitzador")
-        .textContent = "Temps esgotat!";
-    }
-
-    // Esperar 1 segundo antes de avanzar
-    timeoutActual = setTimeout(function() {
-
-      timeoutActual = null;
-      preguntaActual++;
-      mostrarPregunta();
-
-    }, 1000);
+    // Mostrar cuál era la respuesta correcta
+    botons[pregunta.correcta].classList.add("correcta");
   }
+
+  // Si se agota el tiempo
+  if (index === -1) {
+    document.getElementById("temporitzador")
+      .textContent = "Temps esgotat!";
+  }
+
+  // Esperar 1 segundo antes de avanzar
+  timeoutActual = setTimeout(function() {
+    timeoutActual = null;
+    preguntaActual++;
+    mostrarPregunta();
+  }, 1000);
+}
 
   // ====================================
   // COMENZAR PRIMERA PREGUNTA
